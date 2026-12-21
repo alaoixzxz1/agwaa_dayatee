@@ -1,42 +1,33 @@
 'use client';
-import { useState } from 'react';
+import { waLink } from '@/lib/links';
 
-export default function ContactForm({ services, defaultService = '' }) {
-  const [status, setStatus] = useState(null);
-  const [busy, setBusy] = useState(false);
-  async function submit(e) {
+/** نموذج بسيط يجهّز رسالة واتساب ويفتحها. ما يُرسل شيء للسيرفر ولا يُخزَّن. */
+export default function ContactForm({ services, defaultService = '', whatsapp }) {
+  function submit(e) {
     e.preventDefault();
-    setBusy(true); setStatus(null);
-    const data = Object.fromEntries(new FormData(e.currentTarget));
-    try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error || 'تعذر الإرسال');
-      setStatus({ ok: true, msg: 'وصلتنا رسالتك، وبنتواصل معك قريب إن شاء الله.' });
-      e.target.reset();
-    } catch (err) { setStatus({ ok: false, msg: err.message }); }
-    setBusy(false);
+    const f = Object.fromEntries(new FormData(e.currentTarget));
+    const clip = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+    const lines = ['السلام عليكم،'];
+    if (clip(f.name, 60)) lines.push(`معك ${clip(f.name, 60)}`);
+    if (clip(f.service, 60)) lines.push(`أبي أستفسر عن: ${clip(f.service, 60)}`);
+    if (clip(f.message, 1000)) lines.push('', clip(f.message, 1000));
+    window.open(waLink(whatsapp, lines.join('\n')), '_blank', 'noopener');
   }
   return (
-    <form className="form" onSubmit={submit} id="form" noValidate>
+    <form className="form" onSubmit={submit} id="form">
       <div className="row">
-        <div className="field"><label htmlFor="cf-name">الاسم</label><input id="cf-name" name="name" required autoComplete="name" /></div>
-        <div className="field"><label htmlFor="cf-phone">رقم الجوال</label><input id="cf-phone" name="phone" type="tel" inputMode="tel" dir="ltr" placeholder="05XXXXXXXX" autoComplete="tel" style={{ textAlign: 'right' }} /></div>
-      </div>
-      <div className="row">
-        <div className="field"><label htmlFor="cf-email">البريد الإلكتروني (اختياري)</label><input id="cf-email" name="email" type="email" dir="ltr" autoComplete="email" style={{ textAlign: 'right' }} /></div>
-        <div className="field"><label htmlFor="cf-service">الخدمة المطلوبة</label>
+        <div className="field"><label htmlFor="cf-name">اسمك</label><input id="cf-name" name="name" autoComplete="name" maxLength={60} /></div>
+        <div className="field"><label htmlFor="cf-service">وش تحتاج؟</label>
           <select id="cf-service" name="service" defaultValue={defaultService}>
-            <option value="">اختر الخدمة</option>
+            <option value="">اختر</option>
             {services.map((s) => <option key={s.id} value={s.title}>{s.title}</option>)}
-            <option value="أخرى">أخرى</option>
+            <option value="شي ثاني">شي ثاني</option>
           </select>
         </div>
       </div>
-      <div className="field"><label htmlFor="cf-msg">فكرتك أو تفاصيل الطلب</label><textarea id="cf-msg" name="message" required placeholder="الكمية، المقاسات، الموعد المطلوب..." /></div>
-      <div className="hp" aria-hidden><label>الموقع<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      {status && <div className={`form-note ${status.ok ? 'ok' : 'err'}`} role="status">{status.msg}</div>}
-      <div><button className="btn" disabled={busy}>{busy ? 'جارٍ الإرسال…' : 'أرسل فكرتك'}</button></div>
+      <div className="field"><label htmlFor="cf-msg">احكِ لنا عن فكرتك</label><textarea id="cf-msg" name="message" required maxLength={1000} placeholder="الكمية، المقاس، ومتى تحتاجه تقريباً..." /></div>
+      <div><button className="btn">أرسلها لنا على واتساب</button></div>
+      <p className="form-note">تنفتح لك محادثة واتساب والرسالة جاهزة، تقدر تعدّل عليها قبل الإرسال.</p>
     </form>
   );
 }

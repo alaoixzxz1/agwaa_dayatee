@@ -32,7 +32,7 @@ export default function Contact({ settings, services, defaultService = '', headi
           <div className="form-card">
             <h3>أو اكتب لنا هنا</h3>
             <p>اكتب فكرتك ولو بشكل مبدئي، ونتواصل معك نكمّل التفاصيل.</p>
-            <ContactForm services={services} defaultService={defaultService} />
+            <ContactForm services={services} defaultService={defaultService} whatsapp={settings.whatsapp} />
           </div>
         </div>
       </div>

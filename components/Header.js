@@ -1,67 +1,57 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
-import { WhatsApp, Instagram, TikTok, MapPin } from './Icons';
-import { waLink, igLink, ttLink } from '@/lib/links';
+import { WhatsApp } from './Icons';
+import { waLink } from '@/lib/links';
 
-const NAV = [
+export const NAV = [
   ['/', 'الرئيسية'],
   ['/store', 'المتجر'],
   ['/services', 'خدماتنا'],
   ['/portfolio', 'أعمالنا'],
   ['/about', 'من نحن'],
-  ['/contact', 'تواصل معنا'],
 ];
 
-export default function Header({ settings }) {
+/** شريط علوي واحد لكل الصفحات. في الرئيسية يطفو فوق الصورة (overlay) */
+export default function Header({ settings, overlay = false }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 10);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
+  const panel = useRef(null);
+  const btn = useRef(null);
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    open ? window.__lenis?.stop() : window.__lenis?.start();
+    if (!open) return;
+    const key = (e) => { if (e.key === 'Escape') { setOpen(false); btn.current?.focus(); } };
+    const click = (e) => { if (!panel.current?.contains(e.target) && !btn.current?.contains(e.target)) setOpen(false); };
+    const wide = () => { if (innerWidth > 900) setOpen(false); };
+    document.addEventListener('keydown', key); document.addEventListener('click', click); addEventListener('resize', wide);
+    requestAnimationFrame(() => panel.current?.querySelector('a')?.focus());
+    return () => { document.removeEventListener('keydown', key); document.removeEventListener('click', click); removeEventListener('resize', wide); };
   }, [open]);
 
+  const cur = (h) => (h === '/' ? pathname === '/' : pathname.startsWith(h));
   return (
-    <>
-      <header className={`site-header ${scrolled ? 'scrolled' : ''} `}>
-        <div className="container">
-          <Link href="/" className="brand" aria-label="الصفحة الرئيسية"><Logo src={settings.logo} /></Link>
-          <nav className="nav" aria-label="القائمة الرئيسية">
-            {NAV.map(([h, l]) => (
-              <Link key={h} href={h} aria-current={(h === '/' ? pathname === '/' : pathname.startsWith(h)) ? 'page' : undefined}>{l}</Link>
-            ))}
-          </nav>
-          <a className="btn btn-sm header-cta" href={waLink(settings.whatsapp, 'السلام عليكم، عندي فكرة وأبي أعرف كيف تنفذونها')} target={settings.whatsapp ? '_blank' : undefined} rel="noopener">
-            <WhatsApp /> كلّمنا واتساب
-          </a>
-          <button className="menu-btn" aria-label="القائمة" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-            <i />
-          </button>
+    <header className={`mast ${overlay ? 'overlay' : ''} ${open ? 'nav-open' : ''}`}>
+      <Link href="/" className="mast-logo" aria-label="أجواء دعايتي — الرئيسية"><Logo src={settings.logo} priority /></Link>
+      <nav className="mast-nav" aria-label="القائمة الرئيسية">
+        <div className="navset" id="navset" ref={panel}>
+          <div className="mast-links">
+            {NAV.map(([h, l]) => <Link key={h} href={h} aria-current={cur(h) ? 'page' : undefined}>{l}</Link>)}
+          </div>
+          <Link className="pill glass" href="/contact" aria-current={cur('/contact') ? 'page' : undefined}>
+            <span className="dots" aria-hidden><i /><i /><i /></span>تواصل معنا
+          </Link>
         </div>
-      </header>
-      <div id="mobile-menu" className={`mobile-menu ${open ? 'open' : ''}`} aria-hidden={!open}>
-        <nav aria-label="قائمة الجوال">
-          {NAV.map(([h, l]) => <Link key={h} href={h} className="big" tabIndex={open ? 0 : -1}>{l}</Link>)}
-        </nav>
-        <a className="btn" href={waLink(settings.whatsapp)} target={settings.whatsapp ? '_blank' : undefined} rel="noopener" tabIndex={open ? 0 : -1}><WhatsApp /> كلّمنا واتساب</a>
-        <div className="socials">
-          <a href={igLink(settings.instagram)} target="_blank" rel="noopener" aria-label="إنستغرام" tabIndex={open ? 0 : -1}><Instagram /></a>
-          <a href={ttLink(settings.tiktok)} target="_blank" rel="noopener" aria-label="تيك توك" tabIndex={open ? 0 : -1}><TikTok /></a>
-          <a href={settings.maps_url} target="_blank" rel="noopener" aria-label="الموقع على الخريطة" tabIndex={open ? 0 : -1}><MapPin /></a>
-        </div>
-      </div>
-    </>
+        <a className="pill cream wa-pill" href={waLink(settings.whatsapp, 'السلام عليكم، حاب أستفسر عن منتجاتكم')} target="_blank" rel="noopener">
+          <WhatsApp /> <span>واتساب</span>
+        </a>
+        <button ref={btn} className="pill menu-pill" type="button" aria-expanded={open} aria-controls="navset" onClick={() => setOpen((o) => !o)}>
+          <span className="grid4" aria-hidden><i /><i /><i /><i /></span>{open ? 'إغلاق' : 'القائمة'}
+        </button>
+      </nav>
+    </header>
   );
 }

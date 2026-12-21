@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getProduct, getSettings } from '@/lib/data';
 import OrderBox from '@/components/OrderBox';
 import ProductGallery from '@/components/ProductGallery';
+import { priceLabel } from '@/lib/links';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -29,12 +30,12 @@ export default async function ProductPage({ params }) {
           <div className="prod-info">
             <h1>{p.name}</h1>
             <p className="prod-lead">{p.short}</p>
-            <p className="prod-price big">{p.price != null ? `${p.price.toLocaleString('ar-SA')} ر.س${p.unit ? ' / ' + p.unit : ''}` : (p.price_note || 'السعر حسب الطلب')}</p>
+            <p className="prod-price big">{priceLabel(p)}</p>
             <ul className="prod-facts">
               {p.min_qty > 1 && <li><b>أقل كمية</b><span>{p.min_qty} {p.unit}</span></li>}
               {p.lead_time && <li><b>مدة التنفيذ</b><span>{p.lead_time}</span></li>}
             </ul>
-            <OrderBox product={{ slug: p.slug, options: p.options }} />
+            <OrderBox whatsapp={s.whatsapp} product={{ name: p.name, options: p.options, url: process.env.SITE_URL ? `${process.env.SITE_URL}/store/${encodeURIComponent(p.slug)}` : '' }} />
             {p.description && <div className="prod-desc"><h2>تفاصيل المنتج</h2><p>{p.description}</p></div>}
           </div>
         </article>

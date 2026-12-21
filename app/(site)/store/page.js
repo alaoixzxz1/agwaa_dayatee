@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { getProducts, getCategories, getSettings } from '@/lib/data';
-import { thumb } from '@/lib/links';
+import { thumb, priceLabel } from '@/lib/links';
 
 export const metadata = { title: 'المتجر', description: 'متجر أجواء دعايتي: دروع، أكواب، علب وتغليف، هدايا دعائية ومطبوعات. اختر المنتج واطلبه مباشرة عبر واتساب.', alternates: { canonical: '/store' } };
 
-const priceLabel = (p) => (p.price != null ? `${p.price.toLocaleString('ar-SA')} ر.س${p.unit ? ' / ' + p.unit : ''}` : (p.price_note || 'السعر حسب الطلب'));
 
 export default async function StorePage({ searchParams }) {
   const sp = await searchParams;

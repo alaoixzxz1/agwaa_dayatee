@@ -1,23 +1,21 @@
 'use client';
 import { useState } from 'react';
 import { WhatsApp } from './Icons';
+import { waLink } from '@/lib/links';
 
-/** يختار العميل الخيارات، ثم يُسجل الطلب ويفتح واتساب برسالة جاهزة فيها رقم الطلب */
-export default function OrderBox({ product }) {
+/** يختار العميل الخيارات، ثم يفتح واتساب برسالة جاهزة مباشرة. ما يُخزَّن أي شيء في الموقع. */
+export default function OrderBox({ product, whatsapp }) {
   const [opts, setOpts] = useState({});
+  const [qty, setQty] = useState('');
   const [details, setDetails] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [err, setErr] = useState('');
-  const order = async () => {
-    setBusy(true); setErr('');
-    // نفتح النافذة مباشرة مع الضغطة حتى لا يمنعها متصفح الجوال
-    const win = window.open('', '_blank');
-    try {
-      const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: product.slug, options: opts, details }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.url) throw new Error(j.error || 'تعذّر إرسال الطلب');
-      if (win) win.location.href = j.url; else location.href = j.url;
-    } catch (e) { win?.close(); setErr(e.message); } finally { setBusy(false); }
+  const clip = (s, n) => String(s || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
+  const message = () => {
+    const lines = ['السلام عليكم، حاب أطلب:', `• المنتج: ${product.name}`];
+    for (const [k, v] of Object.entries(opts)) if (clip(v, 60)) lines.push(`• ${k}: ${clip(v, 60)}`);
+    if (clip(qty, 12)) lines.push(`• الكمية: ${clip(qty, 12)}`);
+    if (clip(details, 600)) lines.push(`• ملاحظات: ${clip(details, 600)}`);
+    if (product.url) lines.push('', product.url);
+    return lines.join('\n');
   };
   return (
     <div className="order-box">
@@ -36,13 +34,16 @@ export default function OrderBox({ product }) {
           )}
         </div>
       ))}
+      {!(product.options || []).some((o) => o.name.includes('الكمية')) && <div className="field">
+        <label htmlFor="ord-qty">الكمية التقريبية (اختياري)</label>
+        <input id="ord-qty" inputMode="numeric" maxLength={12} value={qty} onChange={(e) => setQty(e.target.value)} placeholder="مثلاً: 50" />
+      </div>}
       <div className="field">
         <label htmlFor="ord-notes">ملاحظات (اختياري)</label>
-        <textarea id="ord-notes" rows={2} maxLength={1000} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="مثلاً: النص المطلوب، الألوان، موعد الحاجة" />
+        <textarea id="ord-notes" rows={2} maxLength={600} value={details} onChange={(e) => setDetails(e.target.value)} placeholder="النص اللي تبيه، الألوان، متى تحتاجه" />
       </div>
-      <button className="btn order-btn" onClick={order} disabled={busy}><WhatsApp /> {busy ? 'لحظة...' : 'اطلب عبر واتساب'}</button>
-      <p className="order-note">بيفتح لك واتساب برسالة جاهزة فيها تفاصيل طلبك ورقمه، أرسلها ونرد عليك على طول.</p>
-      {err && <p className="form-note" role="alert" style={{ color: 'var(--burgundy)' }}>{err}</p>}
+      <a className="btn order-btn" href={waLink(whatsapp, message())} target="_blank" rel="noopener"><WhatsApp /> اطلب عبر واتساب</a>
+      <p className="order-note">يفتح لك واتساب برسالة فيها تفاصيل طلبك، تقدر تعدّلها قبل ما ترسلها، ونرد عليك بالسعر والموعد.</p>
     </div>
   );
 }

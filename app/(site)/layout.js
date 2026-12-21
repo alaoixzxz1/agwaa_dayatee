@@ -1,6 +1,5 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import SmoothScroll from '@/components/SmoothScroll';
 import { getSettings, getServices } from '@/lib/data';
 import { igLink, ttLink } from '@/lib/links';
 
@@ -19,7 +18,6 @@ export default async function SiteLayout({ children }) {
     <>
       <a href="#main" className="skip-link">تخطَّ إلى المحتوى</a>
       <Header settings={settings} />
-      <SmoothScroll />
       <main id="main">{children}</main>
       <Footer settings={settings} services={services} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
