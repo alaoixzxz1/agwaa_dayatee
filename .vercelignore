@@ -1,6 +1,6 @@
-video/
-preview/
-seed/
-docs/
-upload/
-*.zip
+/video/
+/preview/
+/seed/
+/docs/
+/upload/
+/*.zip
