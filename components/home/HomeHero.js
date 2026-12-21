@@ -10,24 +10,24 @@ import { waLink, igLink, ttLink } from '@/lib/links';
  */
 export const CHAPTERS = [
   { id: 'intro', label: 'أجواء دعايتي',
-    h: ['نطبع فكرتك', 'ونخليها تبقى'],
-    p: 'من بريدة، نصمم ونطبع ونجهّز كل ما تحتاجه علامتك: دروع وأكواب وتغليف وهدايا، بتفاصيل نتابعها معك خطوة بخطوة.',
+    h: ['لكل مناسبة', 'أثرٌ يبقى'],
+    p: 'دروع وأكواب وتغليف وهدايا، نصنعها بعناية في بريدة لتليق بكم وبمن تحبون.',
     cta: ['تصفّح المتجر', '/store'] },
   { id: 'shields', label: 'الدروع',
-    h: ['تقدير يليق', 'بلحظاتكم المميزة'],
-    p: 'دروع أكريليك وخشب بلمسات ذهبية، نقصّها على شكل شعارك ونطبع عليها عبارتك، لتبقى ذكرى على الرف سنين.',
+    h: ['تقديرٌ', 'يليق بأصحابه'],
+    p: 'دروع أكريليك وخشب بلمسات ذهبية، تحفظ لحظة التكريم وتبقى شاهدة عليها.',
     cta: ['شوف الدروع', '/store?cat=shields'] },
   { id: 'cups', label: 'الأكواب',
-    h: ['اسمك على كوبك', 'كل صباح'],
-    p: 'أكواب حرارية وسيراميك نطبع عليها الأسماء والشعارات، هدية شخصية للموظفين والعملاء ولكل مناسبة.',
+    h: ['تفاصيل صغيرة', 'تصنع فرقاً كبيراً'],
+    p: 'أكواب تحمل أسماءكم وشعاركم، ترافق موظفيكم وعملاءكم في يومهم.',
     cta: ['شوف الأكواب', '/store?cat=cups'] },
   { id: 'packaging', label: 'التغليف',
-    h: ['علبة أنيقة', 'تحكي عن منتجك'],
-    p: 'علب منزلقة وبوكسات فاخرة بطباعة ذهبية ورمز QR، تخلي أول انطباع عن منتجك يليق فيه.',
+    h: ['الانطباع الأول', 'يبدأ من العلبة'],
+    p: 'علب وبوكسات فاخرة تعكس قيمة ما بداخلها، بتصاميم تناسب منتجك.',
     cta: ['شوف التغليف', '/store?cat=packaging'] },
   { id: 'gifts', label: 'الهدايا',
-    h: ['هدايا تحمل', 'هوية شركتك'],
-    p: 'أطقم هدايا للشركات وأعلام مكتبية ومستلزمات مطبوعة بشعارك، نجهّزها لك جاهزة للتوزيع.',
+    h: ['هدايا', 'تعبّر عنكم'],
+    p: 'أطقم هدايا للشركات والمناسبات، مجهّزة بذوق ومغلّفة بعناية.',
     cta: ['شوف الهدايا', '/store?cat=gifts'] },
 ];
 
@@ -78,10 +78,9 @@ export default function HomeHero({ settings, children }) {
     <section className="stage" aria-label="أجواء دعايتي"
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') paused.current = true; }}
       onPointerLeave={() => { paused.current = false; }}>
-      <div className="bg" aria-hidden data-ch={cur}>
-        <span className="orb o1" /><span className="orb o2" /><span className="orb o3" />
-        <span className="halftone" /><span className="shade" />
-        <span className="rings"><i className="r4" /><i className="r1" /><i className="r2" /><i className="r3" /><i className="mark" /></span>
+      <div className="bg" aria-hidden>
+        {settings.bg_hero && <img src={settings.bg_hero} alt="" fetchPriority="high" decoding="async" />}
+        <span className="shade" />
       </div>
 
       <div className="frame">

@@ -28,7 +28,7 @@ export async function generateMetadata() {
   };
 }
 
-export const viewport = { themeColor: '#6e1626', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#111a28', width: 'device-width', initialScale: 1 };
 
 export default async function RootLayout({ children }) {
   return (
