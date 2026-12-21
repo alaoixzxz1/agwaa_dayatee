@@ -1,0 +1,21 @@
+{
+  "name": "agwa-promo",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Promo out/agwa-promo.mp4",
+    "render:square": "remotion render PromoSquare out/agwa-promo-square.mp4"
+  },
+  "dependencies": {
+    "@fontsource/almarai": "^5.3.1",
+    "@fontsource/aref-ruqaa": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/reem-kufi": "^5.3.1",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/light-leaks": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}

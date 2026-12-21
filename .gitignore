@@ -1,0 +1,12 @@
+node_modules
+.next
+data/*.db*
+data/uploads
+data/secret
+agwa-dayati-project.zip
+upload
+.env*
+!.env.example
+data/
+*.pem
+.vercel

@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    env_file: .env
+    volumes:
+      - ./data:/app/data   # قاعدة البيانات والصور المرفوعة (احتفظ بنسخة احتياطية منها)
