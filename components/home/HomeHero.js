@@ -11,24 +11,36 @@ import { waLink, igLink, ttLink } from '@/lib/links';
 export const CHAPTERS = [
   { id: 'intro', label: 'أجواء دعايتي',
     h: ['أجواء دعايتي'], sig: 'Dayatee',
-    p: 'دروع وأكواب وتغليف وهدايا، نصنعها بعناية في بريدة لتليق بكم وبمن تحبون.',
+    p: 'دروع ومعارض وتغليف ولوحات وستيكرات وتيشيرتات وبوكسات، نصنعها بعناية في بريدة.',
     cta: ['تصفّح المتجر', '/store'] },
   { id: 'shields', label: 'الدروع',
     h: ['تقديرٌ', 'يليق بأصحابه'],
     p: 'دروع أكريليك وخشب بلمسات ذهبية، تحفظ لحظة التكريم وتبقى شاهدة عليها.',
-    cta: ['شوف الدروع', '/store?cat=shields'] },
-  { id: 'cups', label: 'الأكواب',
-    h: ['تفاصيل صغيرة', 'تصنع فرقاً كبيراً'],
-    p: 'أكواب تحمل أسماءكم وشعاركم، ترافق موظفيكم وعملاءكم في يومهم.',
-    cta: ['شوف الأكواب', '/store?cat=cups'] },
+    cta: ['شوف الدروع', '/services/shields'] },
+  { id: 'booths', label: 'المعارض',
+    h: ['حضورٌ', 'يلفت الأنظار'],
+    p: 'بوثات وأجنحة معارض نصممها وننفذها ونركّبها، لتكون واجهتكم في كل فعالية.',
+    cta: ['شوف المعارض', '/services/booths'] },
   { id: 'packaging', label: 'التغليف',
     h: ['الانطباع الأول', 'يبدأ من العلبة'],
-    p: 'علب وبوكسات فاخرة تعكس قيمة ما بداخلها، بتصاميم تناسب منتجك.',
-    cta: ['شوف التغليف', '/store?cat=packaging'] },
-  { id: 'gifts', label: 'الهدايا',
-    h: ['هدايا', 'تعبّر عنكم'],
-    p: 'أطقم هدايا للشركات والمناسبات، مجهّزة بذوق ومغلّفة بعناية.',
-    cta: ['شوف الهدايا', '/store?cat=gifts'] },
+    p: 'تغليف فاخر يعكس قيمة ما بداخله، بتصاميم تناسب منتجك وهويتك.',
+    cta: ['شوف التغليف', '/services/packaging'] },
+  { id: 'signs', label: 'اللوحات',
+    h: ['لوحات', 'تُرى من بعيد'],
+    p: 'لوحات محلات وحروف بارزة ومضيئة، بتنفيذ دقيق وتركيب احترافي.',
+    cta: ['شوف اللوحات', '/services/signs'] },
+  { id: 'stickers', label: 'ستيكرات',
+    h: ['تفاصيل صغيرة', 'تصنع فرقاً كبيراً'],
+    p: 'ستيكرات بكل المقاسات والأشكال، للمنتجات والسيارات والواجهات.',
+    cta: ['شوف الستيكرات', '/services/stickers'] },
+  { id: 't-shirts', label: 'تيشيرتات',
+    h: ['هويتكم', 'يلبسها فريقكم'],
+    p: 'تيشيرتات مطبوعة بشعاركم للفرق والفعاليات والموظفين، بخامات مريحة.',
+    cta: ['شوف التيشيرتات', '/services/t-shirts'] },
+  { id: 'boxes', label: 'بوكسات',
+    h: ['بوكسات', 'تُهدى بفخر'],
+    p: 'بوكسات هدايا ومنتجات بأحجام وتشطيبات مختلفة، مطبوعة بهويتكم.',
+    cta: ['شوف البوكسات', '/store?cat=packaging'] },
 ];
 
 const AUTO_MS = 7000;
@@ -43,6 +55,12 @@ export default function HomeHero({ settings, children }) {
   const paused = useRef(false);
   const reduce = useRef(false);
   const bgRef = useRef(null);
+  const idxRef = useRef(null);
+  // في الجوال الخانات تتمرر أفقياً: نخلي الخانة الحالية دايماً ظاهرة
+  useEffect(() => {
+    const ul = idxRef.current; const li = ul && ul.children[cur];
+    if (ul && li && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
+  }, [cur]);
 
   const go = useCallback((i) => {
     curRef.current = i; setCur(i);
@@ -102,7 +120,7 @@ export default function HomeHero({ settings, children }) {
 
         {children}
 
-        <ul className="index" aria-label="أقسامنا">
+        <ul className="index" aria-label="أقسامنا" ref={idxRef}>
           {CHAPTERS.map((ch, i) => (
             <li key={ch.id} className={i === cur ? 'on' : ''}>
               <a href={`#${ch.id}`} onClick={pick(i)} aria-current={i === cur ? 'true' : undefined}>{ch.label}</a>

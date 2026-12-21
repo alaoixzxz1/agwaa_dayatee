@@ -704,3 +704,4 @@ body { line-height: 1.8; }
 .wordmark b { font-family: 'Aref Ruqaa', var(--font-display), serif; font-weight: 700; line-height: 1.25; }
 .mast .wordmark b { font-size: 27px; }
 @media (max-width: 900px) { .mast .wordmark b { font-size: 24px; } }
+.index { scroll-behavior: smooth; }
