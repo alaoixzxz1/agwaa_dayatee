@@ -690,3 +690,7 @@ body { line-height: 1.8; }
 .svc-card { border-radius: 0; }
 .site-footer { background: var(--night); }
 @media (max-width: 760px) { .lx-col-cap { inset-inline: 14px; bottom: 14px; } .lx-col-cap b { font-size: 21px; line-height: 1.3; } .lx-prod b { font-size: 15px; } .lx-price { font-size: 13px; } }
+/* صورة المطبعة: مكينة الطباعة يسار والكلام يمين */
+.stage .bg img { object-position: 35% 50%; filter: saturate(.9) contrast(1.05); }
+.stage .shade { background: linear-gradient(to left, rgba(40, 8, 10, 0.78) 0%, rgba(40, 8, 10, 0.38) 48%, rgba(40, 8, 10, 0.08) 100%), linear-gradient(to top, rgba(40, 8, 10, 0.75), transparent 38%), linear-gradient(to bottom, rgba(40, 8, 10, 0.5), transparent 22%); }
+@media (max-width: 830px) { .stage .bg img { object-position: 30% 50%; } .stage .shade { background: linear-gradient(to top, rgba(40, 8, 10, 0.94) 8%, rgba(40, 8, 10, 0.55) 52%, rgba(40, 8, 10, 0.35)); } }

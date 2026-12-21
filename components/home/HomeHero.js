@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WhatsApp, Instagram, TikTok } from '../Icons';
 import { waLink, igLink, ttLink } from '@/lib/links';
-import PrintBg from './PrintBg';
 
 /**
  * واجهة الرئيسية: شاشة واحدة بإطار رفيع وزوايا مشطوفة، وفصول على الجنب.
@@ -93,7 +92,7 @@ export default function HomeHero({ settings, children }) {
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') paused.current = true; }}
       onPointerLeave={() => { paused.current = false; }}>
       <div className="bg" aria-hidden ref={bgRef}>
-        {settings.bg_hero ? <img src={settings.bg_hero} alt="" fetchPriority="high" decoding="async" /> : <PrintBg />}
+        <img src={settings.bg_hero || '/hero/press.jpg'} alt="" fetchPriority="high" decoding="async" />
         <span className="shade" />
       </div>
 
