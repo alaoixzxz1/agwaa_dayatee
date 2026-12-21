@@ -704,4 +704,18 @@ body { line-height: 1.8; }
 .wordmark b { font-family: 'Aref Ruqaa', var(--font-display), serif; font-weight: 700; line-height: 1.25; }
 .mast .wordmark b { font-size: 27px; }
 @media (max-width: 900px) { .mast .wordmark b { font-size: 24px; } }
-.index { scroll-behavior: smooth; }
+/* الخانات: أربع ظاهرة وتدور دائرياً */
+.index { display: block; height: 160px; width: 150px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.index li { position: absolute; top: 0; right: 0; height: 40px; display: flex; align-items: center; transform: translateY(calc(var(--r) * 40px)); transition: transform .8s var(--e-mask), opacity .6s ease; }
+.index li.off { opacity: 0; pointer-events: none; }
+.index li.on a { font-size: 15px; }
+@media (max-width: 830px) {
+  .index { height: 34px; width: auto; overflow: hidden; display: block; -webkit-mask-image: linear-gradient(to left, #000 80%, transparent); mask-image: linear-gradient(to left, #000 80%, transparent); }
+  .index li { height: 34px; width: 25%; justify-content: center; transform: translateX(calc(var(--r) * -100%)); }
+  .index a { font-size: 13px; padding: 4px 0; }
+  .index li.on a { font-size: 13px; }
+}
+/* فيديو المطبعة المتحركة */
+.stage .bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; filter: saturate(.9) contrast(1.05); animation: kb 24s ease-in-out infinite alternate; pointer-events: none; }
+@media (max-width: 830px) { .stage .bg video { object-position: 30% 50%; } }
+@media (prefers-reduced-motion: reduce) { .stage .bg video { animation: none; } }

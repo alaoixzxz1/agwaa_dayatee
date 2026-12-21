@@ -55,12 +55,9 @@ export default function HomeHero({ settings, children }) {
   const paused = useRef(false);
   const reduce = useRef(false);
   const bgRef = useRef(null);
-  const idxRef = useRef(null);
-  // في الجوال الخانات تتمرر أفقياً: نخلي الخانة الحالية دايماً ظاهرة
-  useEffect(() => {
-    const ul = idxRef.current; const li = ul && ul.children[cur];
-    if (ul && li && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: li.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2, behavior: 'smooth' });
-  }, [cur]);
+  const vidRef = useRef(null);
+  // من يفضّل تقليل الحركة: نوقف الفيديو ويظهر الإطار الثابت
+  useEffect(() => { const v = vidRef.current; if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause(); }, []);
 
   const go = useCallback((i) => {
     curRef.current = i; setCur(i);
@@ -110,7 +107,9 @@ export default function HomeHero({ settings, children }) {
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') paused.current = true; }}
       onPointerLeave={() => { paused.current = false; }}>
       <div className="bg" aria-hidden ref={bgRef}>
-        <img src={settings.bg_hero || '/hero/press.jpg'} alt="" fetchPriority="high" decoding="async" />
+        {settings.bg_hero
+          ? <img src={settings.bg_hero} alt="" fetchPriority="high" decoding="async" />
+          : <video ref={vidRef} src="/hero/press.mp4" poster="/hero/press.jpg" autoPlay muted loop playsInline preload="auto" disablePictureInPicture tabIndex={-1} />}
         <span className="shade" />
       </div>
 
@@ -120,12 +119,19 @@ export default function HomeHero({ settings, children }) {
 
         {children}
 
-        <ul className="index" aria-label="أقسامنا" ref={idxRef}>
-          {CHAPTERS.map((ch, i) => (
-            <li key={ch.id} className={i === cur ? 'on' : ''}>
-              <a href={`#${ch.id}`} onClick={pick(i)} aria-current={i === cur ? 'true' : undefined}>{ch.label}</a>
-            </li>
-          ))}
+        {/* أربع خانات ظاهرة، والقائمة تدور بشكل دائري: الحالية فوق والي بعدها تحتها */}
+        <ul className="index" aria-label="أقسامنا">
+          {CHAPTERS.map((ch, i) => {
+            const n = CHAPTERS.length;
+            let r = (i - cur + n) % n;
+            if (r === n - 1) r = -1;
+            const vis = r >= 0 && r < 4;
+            return (
+              <li key={ch.id} className={`${i === cur ? 'on' : ''} ${vis ? '' : 'off'}`} style={{ '--r': Math.min(r, 4) }} aria-hidden={vis ? undefined : 'true'}>
+                <a href={`#${ch.id}`} onClick={pick(i)} tabIndex={vis ? undefined : -1} aria-current={i === cur ? 'true' : undefined}>{ch.label}</a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className={`hero ${swapping ? 'swapping' : ''}`} aria-live="polite">
