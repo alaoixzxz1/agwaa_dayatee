@@ -5,13 +5,13 @@
 :root {
   --burgundy: #6e1626;
   --burgundy-deep: #3f0c17;
-  --beige: #eadcc5;
+  --beige: #f5ebdc;
   --beige-deep: #dfcdb0;
-  --paper: #fbf7f0;
+  --paper: #fffaf3;
   --ink: #2a1b14;
   --ink-soft: #5c4a3d;
   --line: #cdb894;
-  --gold: #b8935a;
+  --gold: #b8843a;
 
   --font-display: 'Reem Kufi', 'Almarai', system-ui, sans-serif;
   --font-body: 'Almarai', system-ui, sans-serif;
@@ -352,7 +352,7 @@ h1, h2 { word-spacing: 0.14em; }
 /* ============================================================
    التصميم الجديد: شريط علوي موحّد + واجهة بإطار
    ============================================================ */
-:root { --night: #160e0b; --night-2: #21150f; --cream: #f3eadc; --hair: rgba(234, 220, 197, 0.16); --gold-2: #c9a46a; --header-h: 72px; }
+:root { --night: #4a0c19; --night-2: #6e1626; --cream: #f3eadc; --hair: rgba(234, 220, 197, 0.16); --gold-2: #e2b66d; --header-h: 72px; }
 body { line-height: 1.8; }
 
 /* ---------- الشريط العلوي ---------- */
@@ -371,7 +371,7 @@ body { line-height: 1.8; }
 .wordmark small { font-size: 10px; font-weight: 700; color: var(--gold); direction: ltr; text-align: right; }
 .mast-nav { display: flex; align-items: center; gap: 10px; }
 .navset { display: flex; align-items: center; gap: 10px; }
-.mast-links { display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(22, 14, 11, 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mast-links { display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--hair); border-radius: 999px; background: rgba(52, 8, 18, 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .mast-links a { padding: 7px 15px; border-radius: 999px; font-size: 15px; font-weight: 700; color: rgba(243, 234, 220, 0.82); transition: background 0.2s, color 0.2s; }
 .mast-links a:hover { color: var(--cream); background: rgba(243, 234, 220, 0.08); }
 .mast-links a[aria-current='page'] { background: var(--cream); color: var(--night); }
@@ -405,13 +405,24 @@ body { line-height: 1.8; }
 }
 
 /* ---------- الواجهة ---------- */
-.stage { position: relative; height: 100svh; min-height: 600px; background: var(--night); color: var(--cream); overflow: hidden; isolation: isolate; }
+.stage { position: relative; height: 100svh; min-height: 600px; background: linear-gradient(135deg, #5c0f20 0%, #6e1626 45%, #3d0915 100%); color: var(--cream); overflow: hidden; isolation: isolate; }
 .stage .bg { position: absolute; inset: 0; z-index: -1; }
-.stage .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.1s ease, transform 8s linear; }
-.stage .bg img.on { opacity: 1; transform: scale(1); }
-.stage .shade { position: absolute; inset: 0; background:
-  linear-gradient(to left, rgba(22, 14, 11, 0.88) 0%, rgba(22, 14, 11, 0.55) 45%, rgba(22, 14, 11, 0.15) 100%),
-  linear-gradient(to top, rgba(22, 14, 11, 0.85), transparent 40%); }
+/* خلفية متحركة: أضواء ناعمة بألوان الهوية + نقاط طباعة خفيفة. حركة transform فقط */
+.stage .shade { position: absolute; inset: 0; background: linear-gradient(to left, rgba(52, 8, 18, 0.55), transparent 55%), radial-gradient(120% 90% at 70% 60%, transparent 40%, rgba(40, 6, 14, 0.6) 100%); }
+.orb { position: absolute; border-radius: 50%; will-change: transform; transition: opacity 1.4s ease; }
+.o1 { width: 70vmax; height: 70vmax; left: -20vmax; top: -24vmax; background: radial-gradient(circle, rgba(196, 44, 74, 0.75), rgba(196, 44, 74, 0) 65%); animation: drift1 24s ease-in-out infinite alternate; }
+.o2 { width: 60vmax; height: 60vmax; right: -16vmax; bottom: -24vmax; background: radial-gradient(circle, rgba(226, 182, 109, 0.55), rgba(226, 182, 109, 0) 62%); animation: drift2 30s ease-in-out infinite alternate; }
+.o3 { width: 44vmax; height: 44vmax; left: 22%; top: 30%; background: radial-gradient(circle, rgba(245, 214, 190, 0.28), rgba(245, 214, 190, 0) 60%); animation: drift3 20s ease-in-out infinite alternate; }
+.bg[data-ch='1'] .o2, .bg[data-ch='3'] .o2 { opacity: 0.6; }
+.bg[data-ch='2'] .o1, .bg[data-ch='4'] .o1 { opacity: 0.75; }
+.halftone { position: absolute; inset: -40px; opacity: 0.3; background-image: radial-gradient(rgba(234, 220, 197, 0.55) 1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 60% at 30% 40%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 30% 40%, #000, transparent 75%); animation: slide 40s linear infinite; }
+@keyframes drift1 { to { transform: translate(22vw, 18vh) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-26vw, -14vh) scale(0.9); } }
+@keyframes drift3 { 0% { transform: translate(-10vw, 10vh); } 100% { transform: translate(14vw, -16vh) scale(1.3); } }
+@keyframes slide { to { transform: translate(22px, 22px); } }
+@media (prefers-reduced-motion: reduce) { .halftone { animation: none; } }
+
 .frame { position: absolute; inset: clamp(10px, 1.6vw, 22px); }
 .frame .ln { position: absolute; background: var(--hair); pointer-events: none; }
 .ln-t, .ln-b { inset-inline: 14px; height: 1px; } .ln-t { top: 0; } .ln-b { bottom: 0; }
@@ -467,11 +478,11 @@ body { line-height: 1.8; }
   .index a { white-space: nowrap; font-size: 13px; } .index a::before { display: none; }
   .index li.on a { border-bottom: 1.5px solid var(--gold-2); }
   .hero { right: 24px; left: 24px; bottom: 128px; }
-  .stage .shade { background: linear-gradient(to top, rgba(22, 14, 11, 0.94) 10%, rgba(22, 14, 11, 0.5) 55%, rgba(22, 14, 11, 0.25)); }
+  
   .dock-scroll span:last-child, .dock-wa span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage .bg img { transition: opacity 0.3s; transform: none !important; }
+  .stage .orb { animation: none !important; }
   .hrise, .blurb, .hero .cta, .chev { animation: none !important; }
 }
 
@@ -514,17 +525,6 @@ body { line-height: 1.8; }
 .order-btn:hover { background: #187a42; border-color: #187a42; }
 .form-card { border-radius: 20px; }
 
-/* الصورة على جنب والنص على خلفية هادئة حتى ما يتداخل الكلام مع المنتج */
-@media (min-width: 831px) {
-  .stage .bg img { right: auto; width: 62%; }
-  .stage .shade { background:
-    linear-gradient(to left, var(--night) 38%, rgba(22, 14, 11, 0.7) 46%, rgba(22, 14, 11, 0) 62%),
-    linear-gradient(to top, rgba(22, 14, 11, 0.7), transparent 30%); }
-}
-@media (max-width: 830px) {
-  .stage .bg img { bottom: auto; height: 50%; }
-  .stage .shade { background: linear-gradient(to bottom, rgba(22, 14, 11, 0.35) 0%, rgba(22, 14, 11, 0) 22%, rgba(22, 14, 11, 0) 30%, var(--night) 50%); }
-}
 @media (max-width: 560px) {
   .store-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .prod-card { border-radius: 14px; }
@@ -534,3 +534,18 @@ body { line-height: 1.8; }
   .prod-price { font-size: 13px; }
   .prod-tag { font-size: 10.5px; padding: 2px 8px; top: 8px; }
 }
+
+/* حلقات الطباعة المتحركة في الواجهة */
+.rings { position: absolute; left: 12%; top: 50%; width: min(34vw, 470px); aspect-ratio: 1; translate: 0 -50%; pointer-events: none; }
+.rings i { position: absolute; inset: 0; border-radius: 50%; will-change: transform; }
+.rings .r1 { border: 1.5px solid rgba(226, 182, 109, 0.75); animation: orbit 18s linear infinite; transform-origin: 46% 54%; }
+.rings .r2 { inset: 9%; background: radial-gradient(circle at 35% 35%, rgba(226, 182, 109, 0.5), rgba(196, 44, 74, 0.25) 60%, transparent 72%); mix-blend-mode: screen; animation: orbit 26s linear infinite reverse; transform-origin: 54% 46%; }
+.rings .r3 { inset: 24%; border: 1px dashed rgba(245, 235, 220, 0.55); animation: spin 40s linear infinite; }
+.rings .r4 { inset: -12%; border: 1px solid rgba(245, 235, 220, 0.14); }
+.rings .mark { position: absolute; inset: 44%; border: 1.5px solid rgba(245, 235, 220, 0.8); border-radius: 50%; }
+.rings .mark::before, .rings .mark::after { content: ''; position: absolute; background: rgba(245, 235, 220, 0.8); }
+.rings .mark::before { width: 260%; height: 1.5px; top: 50%; left: -80%; } .rings .mark::after { height: 260%; width: 1.5px; left: 50%; top: -80%; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(-360deg); } }
+@media (max-width: 830px) { .rings { left: 50%; top: 24%; width: min(48vw, 46vh); translate: -50% -50%; } }
+@media (prefers-reduced-motion: reduce) { .rings i { animation: none; } }
