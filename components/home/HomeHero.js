@@ -10,7 +10,7 @@ import { waLink, igLink, ttLink } from '@/lib/links';
  */
 export const CHAPTERS = [
   { id: 'intro', label: 'أجواء دعايتي',
-    h: ['لكل مناسبة', 'أثرٌ يبقى'],
+    h: ['أجواء دعايتي'], sig: 'Dayatee',
     p: 'دروع وأكواب وتغليف وهدايا، نصنعها بعناية في بريدة لتليق بكم وبمن تحبون.',
     cta: ['تصفّح المتجر', '/store'] },
   { id: 'shields', label: 'الدروع',
@@ -111,10 +111,16 @@ export default function HomeHero({ settings, children }) {
         </ul>
 
         <div className={`hero ${swapping ? 'swapping' : ''}`} aria-live="polite">
-          <h1 className="headline">
-            <span className="hrow"><span className="hrise">{c.h[0]}</span></span>
-            <span className="hrow"><span className="hrise">{c.h[1]}</span></span>
-          </h1>
+          {c.sig ? (
+            <h1 className="headline sig" aria-label={c.h[0]}>
+              <span className="hrow" lang="en" dir="ltr"><span className="hrise">{c.sig}</span></span>
+            </h1>
+          ) : (
+            <h1 className="headline">
+              <span className="hrow"><span className="hrise">{c.h[0]}</span></span>
+              <span className="hrow"><span className="hrise">{c.h[1]}</span></span>
+            </h1>
+          )}
           <p className="blurb">{c.p}</p>
           <Link className="cta" href={c.cta[1]}>
             <span className="cta-glass" />

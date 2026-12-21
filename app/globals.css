@@ -694,3 +694,9 @@ body { line-height: 1.8; }
 .stage .bg img { object-position: 35% 50%; filter: saturate(.9) contrast(1.05); }
 .stage .shade { background: linear-gradient(to left, rgba(40, 8, 10, 0.78) 0%, rgba(40, 8, 10, 0.38) 48%, rgba(40, 8, 10, 0.08) 100%), linear-gradient(to top, rgba(40, 8, 10, 0.75), transparent 38%), linear-gradient(to bottom, rgba(40, 8, 10, 0.5), transparent 22%); }
 @media (max-width: 830px) { .stage .bg img { object-position: 30% 50%; } .stage .shade { background: linear-gradient(to top, rgba(40, 8, 10, 0.94) 8%, rgba(40, 8, 10, 0.55) 52%, rgba(40, 8, 10, 0.35)); } }
+/* توقيع Dayatee في الواجهة */
+.headline.sig { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(90px, 10vw, 150px); line-height: 1.2; letter-spacing: 0; }
+.headline.sig .hrow { padding: .25em .3em .3em; margin: -.25em -.3em -.15em; }
+.headline.sig .hrise { background: var(--foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise 1s var(--e-mask) .42s both, foil 7s ease-in-out 1.6s infinite alternate; }
+@media (max-width: 830px) { .headline.sig { font-size: clamp(76px, 22vw, 110px); } }
+.headline.sig .hrise { display: inline-block; padding: .1em .25em .15em; margin: -.1em -.25em -.15em; }
