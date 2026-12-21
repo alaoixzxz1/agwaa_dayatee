@@ -700,3 +700,7 @@ body { line-height: 1.8; }
 .headline.sig .hrise { background: var(--foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rise 1s var(--e-mask) .42s both, foil 7s ease-in-out 1.6s infinite alternate; }
 @media (max-width: 830px) { .headline.sig { font-size: clamp(76px, 22vw, 110px); } }
 .headline.sig .hrise { display: inline-block; padding: .1em .25em .15em; margin: -.1em -.25em -.15em; }
+/* علامة أجواء دعايتي بخط الرقعة */
+.wordmark b { font-family: 'Aref Ruqaa', var(--font-display), serif; font-weight: 700; line-height: 1.25; }
+.mast .wordmark b { font-size: 27px; }
+@media (max-width: 900px) { .mast .wordmark b { font-size: 24px; } }

@@ -8,6 +8,7 @@ import '@fontsource/almarai/arabic-800.css';
 import '@fontsource/almarai/latin-400.css';
 import '@fontsource/almarai/latin-700.css';
 import '@fontsource/great-vibes/latin-400.css';
+import '@fontsource/aref-ruqaa/arabic-700.css';
 import './globals.css';
 import { getSettings } from '@/lib/data';
 
