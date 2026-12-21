@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { WhatsApp, Instagram, TikTok } from '../Icons';
 import { waLink, igLink, ttLink } from '@/lib/links';
+import PrintBg from './PrintBg';
 
 /**
  * واجهة الرئيسية: شاشة واحدة بإطار رفيع وزوايا مشطوفة، وفصول على الجنب.
@@ -42,6 +43,7 @@ export default function HomeHero({ settings, children }) {
   const swapT = useRef(0);
   const paused = useRef(false);
   const reduce = useRef(false);
+  const bgRef = useRef(null);
 
   const go = useCallback((i) => {
     curRef.current = i; setCur(i);
@@ -63,7 +65,19 @@ export default function HomeHero({ settings, children }) {
   useEffect(() => {
     reduce.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
     startAuto(AUTO_MS);
-    return () => { clearInterval(timer.current); clearTimeout(swapT.current); };
+    // انجراف بسيط للخلفية عكس حركة الماوس (للماوس فقط، مو اللمس)
+    let tx = 0, ty = 0, cx = 0, cy = 0, run = false, raf = 0;
+    const tick = () => {
+      cx += (tx - cx) * 0.045; cy += (ty - cy) * 0.045;
+      const el = bgRef.current; if (el) el.style.transform = `translate3d(${(-cx * innerWidth * 0.014).toFixed(2)}px, ${(-cy * innerHeight * 0.014).toFixed(2)}px, 0) scale(${(1.03 + 0.01 * Math.max(0, cy)).toFixed(4)})`;
+      if (Math.abs(tx - cx) < 0.0004 && Math.abs(ty - cy) < 0.0004) { run = false; return; }
+      raf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!run && !reduce.current) { run = true; raf = requestAnimationFrame(tick); } };
+    const move = (e) => { if (e.pointerType === 'touch') return; tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; wake(); };
+    const leave = () => { tx = 0; ty = 0; wake(); };
+    addEventListener('pointermove', move, { passive: true }); document.addEventListener('pointerleave', leave);
+    return () => { removeEventListener('pointermove', move); document.removeEventListener('pointerleave', leave); cancelAnimationFrame(raf); clearInterval(timer.current); clearTimeout(swapT.current); };
   }, [startAuto]);
 
   const pick = (i) => (e) => {
@@ -78,8 +92,8 @@ export default function HomeHero({ settings, children }) {
     <section className="stage" aria-label="أجواء دعايتي"
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') paused.current = true; }}
       onPointerLeave={() => { paused.current = false; }}>
-      <div className="bg" aria-hidden>
-        {settings.bg_hero && <img src={settings.bg_hero} alt="" fetchPriority="high" decoding="async" />}
+      <div className="bg" aria-hidden ref={bgRef}>
+        {settings.bg_hero ? <img src={settings.bg_hero} alt="" fetchPriority="high" decoding="async" /> : <PrintBg />}
         <span className="shade" />
       </div>
 

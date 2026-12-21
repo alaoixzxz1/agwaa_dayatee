@@ -1,5 +1,6 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import Reveal from '@/components/Reveal';
 import { getSettings, getServices } from '@/lib/data';
 import { igLink, ttLink } from '@/lib/links';
 
@@ -19,6 +20,7 @@ export default async function SiteLayout({ children }) {
       <a href="#main" className="skip-link">تخطَّ إلى المحتوى</a>
       <Header settings={settings} />
       <main id="main">{children}</main>
+      <Reveal />
       <Footer settings={settings} services={services} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
